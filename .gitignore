@@ -1,0 +1,10 @@
+# Build artifacts
+*.pdf
+
+# System & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*~
