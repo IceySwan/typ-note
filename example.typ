@@ -32,7 +32,7 @@
 
 设 $X$ 是一个非空集合，$cal(P)(X)$ 表示其幂集。
 
-#definition("Sigma 代数")[
+#definition(title: "Sigma 代数")[
   子集族 $cal(F) subset.eq cal(P)(X)$ 若满足下列条件，则称其为 $X$ 上的一个 $sigma$ 代数：
   1. 包含空集：$diameter in cal(F)$；
   2. 对补运算封闭：若 $A in cal(F)$，则 $A^c = X backslash A in cal(F)$；
@@ -42,7 +42,7 @@
 
 在可测空间上引入集合函数，即可定义测度：
 
-#proposition("测度列的连续性")[
+#proposition(title: "测度列的连续性")[
   设 $(X, cal(F), mu)$ 为测度空间。
   1. 若 $A_1 subset.eq A_2 subset.eq dots$ 且 $display(lim_(n -> infinity) A_n = A)$，则有：
      $ lim_(n -> infinity) mu(A_n) = mu(A) $ <eq:measure-cont-up>
@@ -54,14 +54,14 @@
 
 勒贝格积分的优越性主要体现于强大的积分极限交换定理。
 
-#lemma("Fatou 引理")[
+#lemma(title: "Fatou 引理")[
   设 $(X, cal(F), mu)$ 为测度空间，${f_n}$ 是一列非负可测函数，则：
   $ integral_X (display(lim inf_(n -> infinity) f_n)) dif mu <= lim inf_(n -> infinity) integral_X f_n dif mu $ <eq:fatou>
 ]
 
 由引理 @eq:fatou 可以直接推导现代积分论的核心基石：
 
-#theorem("Lebesgue 控制收敛定理")[
+#theorem(title: "Lebesgue 控制收敛定理")[
   设可测函数列 $f_n : X -> bb(R)$ 几乎处处收敛于 $f$。若存在可积函数 $g in L^1(mu)$，使得对所有 $n$ 和几乎处处的 $x in X$ 均有 $|f_n (x)| <= g(x)$，则 $f$ 亦可积，且极限与积分次序可交换：
   $ lim_(n -> infinity) integral_X f_n dif mu = integral_X f dif mu $ <eq:dct>
 ]
@@ -72,10 +72,10 @@
   两边消去有限值 $integral_X g dif mu$，可得：
   $ integral_X f dif mu <= lim inf_(n -> infinity) integral_X f_n dif mu $
   同理对 $g - f_n$ 运用 Fatou 引理可得 $integral_X f dif mu >= lim sup_(n -> infinity) integral_X f_n dif mu$。
-  综合两者即得式 @eq:dct 成立。 #qedhere
+  综合两者即得式 @eq:dct 成立。
 ]
 
-#corollary("级数求和与积分的交换")[
+#corollary(title: "级数求和与积分的交换")[
   设 ${u_k}$ 为可测函数列，且 $display(sum_(k=1)^infinity integral_X |u_k| dif mu < infinity)$，则：
   $ integral_X (display(sum_(k=1)^infinity u_k)) dif mu = sum_(k=1)^infinity integral_X u_k dif mu $
 ]
@@ -86,12 +86,12 @@
 
 == 内积空间与柯西-施瓦茨不等式
 
-#definition("内积空间与 Hilbert 空间")[
+#definition(title: "内积空间与 Hilbert 空间")[
   设 $cal(H)$ 是复数域 $bb(C)$ 上的线性空间。若存在映射 $chevron.l dot.c, dot.c chevron.r: cal(H) times cal(H) -> bb(C)$ 满足共轭对称性、第一变元线性与正定性，则称其为*内积空间*。
   内积诱导范数 $||x|| = sqrt(lr(chevron.l x, x chevron.r))$。若 $cal(H)$ 在该诱导度量下是完备的，则称 $cal(H)$ 为 *Hilbert 空间*。
 ]
 
-#example("L2 空间")[
+#example(title: "L2 空间")[
   设 $(Omega, cal(F), mu)$ 为测度空间，定义平方可积函数空间：
   $ L^2(Omega) = { f: Omega -> bb(C) bar.v integral_Omega |f|^2 dif mu < infinity } $
   其内积定义为：
@@ -99,7 +99,7 @@
   根据 Riesz-Fischer 定理，$L^2(Omega)$ 在此内积下构成完备的复 Hilbert 空间。
 ]
 
-#problem("柯西-施瓦茨不等式及等号条件")[
+#problem(title: "柯西-施瓦茨不等式及等号条件")[
   证明对任意 $x, y in cal(H)$，均有：
   $ |chevron.l x, y chevron.r| <= ||x|| dot.c ||y|| $ <eq:cs-ineq>
   并给出等号成立的充要条件。
@@ -111,7 +111,7 @@
   $ 0 <= ||x - lambda y||^2 = ||x||^2 - lambda chevron.l y, x chevron.r - overline(lambda) chevron.l x, y chevron.r + |lambda|^2 ||y||^2 $
   取 $lambda = display((chevron.l x, y chevron.r) / ||y||^2)$ 代入上式整理即得：
   $ 0 <= ||x||^2 - (|chevron.l x, y chevron.r|^2) / ||y||^2 ==> |chevron.l x, y chevron.r|^2 <= ||x||^2 ||y||^2 $
-  开方即得式 @eq:cs-ineq。等号成立当且仅当 $||x - lambda y|| = 0$，即 $x$ 与 $y$ 线性相关。 #qedhere
+  开方即得式 @eq:cs-ineq。等号成立当且仅当 $||x - lambda y|| = 0$，即 $x$ 与 $y$ 线性相关。
 ]
 
 #remark[
@@ -126,7 +126,7 @@
 
 == 模板内建数学算子
 
-模板在 `math.typ` 中预设了常用算子与常数符号，避免重复书写：
+模板在 `style/operator.typ` 中预设了常用算子与常数符号，避免重复书写：
 
 #table(
   columns: (1fr, 1.5fr, 2fr),
@@ -156,13 +156,13 @@
 
 = 特征值与特征向量
 
-#definition("特征值")[
+#definition(title: "特征值")[
   设 $A in bb(C)^(n times n)$，若存在非零向量 $v$ 及标量 $lambda$ 满足：
   $ A v = lambda v $
   则称 $lambda$ 为 $A$ 的特征值。
 ]
 
-#theorem("谱定理")[
+#theorem(title: "谱定理")[
   任意正规矩阵均可酉对角化。
 ]
 

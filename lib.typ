@@ -2,31 +2,35 @@
 // Math Note Public Interface
 // ============================================================
 
-// 1. Template & Document Structure
-#import "book.typ": math-note, frontmatter, mainmatter, appendix
-
-// 2. Theorem Family & Math Environments
-#import "math.typ": (
-  theorem,
-  lemma,
-  proposition,
-  corollary,
-  definition,
-  example,
-  problem,
-  remark,
-  proof,
-  qedhere,
-)
-
-// 3. Mathematical Operators & Symbols
-#import "math.typ": rm, pd, pm, mp, ee, ii, grad, laplace
-
-// 4. Public Design Tokens & Theme Colors
-#import "theme.typ": (
+#import "style/theme.typ": (
+  accent,
+  accent-tint,
+  alert-color,
+  body-font,
+  cjk-font-stack,
+  code-font,
+  fig-font-size,
+  fill-color,
+  guide,
+  heading-font,
+  ink,
+  link-color,
+  math-font,
   primary-color,
   secondary-color,
-  link-color,
   stroke-color,
-  fill-color,
+  text-color,
+  tint,
 )
+
+#import "style/book.typ": (
+  appendix,
+  frontmatter,
+  mainmatter,
+  math-note,
+  note-footer,
+  note-header,
+)
+
+#import "style/theorems.typ": *
+#import "style/operator.typ": *
