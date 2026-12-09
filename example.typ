@@ -126,7 +126,7 @@
 
 == 模板内建数学算子
 
-模板在 `style/operator.typ` 中预设了常用算子与常数符号，避免重复书写：
+模板在 `styles/operator.typ` 中预设了常用算子与常数符号，避免重复书写：
 
 #table(
   columns: (1fr, 1.5fr, 2fr),

@@ -2,28 +2,9 @@
 // Math Note Public Interface
 // ============================================================
 
-#import "style/theme.typ": (
-  accent,
-  accent-tint,
-  alert-color,
-  body-font,
-  cjk-font-stack,
-  code-font,
-  fig-font-size,
-  fill-color,
-  guide,
-  heading-font,
-  ink,
-  link-color,
-  math-font,
-  primary-color,
-  secondary-color,
-  stroke-color,
-  text-color,
-  tint,
-)
-
-#import "style/book.typ": (
+#import "styles/theme.typ": *
+#import "styles/operator.typ": *
+#import "styles/book.typ": (
   appendix,
   frontmatter,
   mainmatter,
@@ -31,6 +12,22 @@
   note-footer,
   note-header,
 )
-
-#import "style/theorems.typ": *
-#import "style/operator.typ": *
+#import "styles/theorems.typ": (
+  assumption,
+  axiom,
+  conjecture,
+  corollary,
+  definition,
+  example,
+  exercise,
+  lemma,
+  problem,
+  proof,
+  property,
+  proposition,
+  remark,
+  set-qed-symbol,
+  set-theorem-numbering,
+  solution,
+  theorem,
+)

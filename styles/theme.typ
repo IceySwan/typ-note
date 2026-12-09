@@ -1,28 +1,39 @@
 // ============================================================
-// Math Note Theme: Fonts, Palettes & Visual Design Tokens
+// Note Theme: Fonts, Palettes & Visual Design Tokens
 // ============================================================
 
-#let cjk-font-stack(latin, ..cjk) = (
-  (name: latin, covers: "latin-in-cjk"),
-  ..cjk.pos(),
-)
-
-// 1. Fonts Configuration (with CJK-Latin mixed typesetting & fallbacks)
-#let heading-font = cjk-font-stack(
+// 1. Fonts Configuration (with robust cross-platform fallbacks)
+#let heading-font = (
   "Source Sans 3",
   "Noto Sans CJK SC",
+  "Source Han Sans SC",
+  "Microsoft YaHei",
 )
 
-#let body-font = cjk-font-stack(
+#let body-font = (
   "Source Serif 4",
+  "Noto Serif CJK SC",
+  "Source Han Serif SC",
+  "SimSun",
+)
+
+#let environment-font = (
+  "Source Serif 4",
+  "LXGW WenKai",
+  "KaiTi",
   "Noto Serif CJK SC",
 )
 
 #let code-font = (
   "Maple Mono NF",
+  "Consolas",
 )
 
-#let math-font = "New Computer Modern Math"
+#let math-font = (
+  "STIX Two Math",
+  "New Computer Modern Math",
+  ..body-font,
+)
 
 // 2. Brand & Semantic Colors (Academic Navy Palette)
 #let primary-color = rgb("#1b365d")   // Deep Academic Navy
@@ -39,4 +50,3 @@
 #let guide = stroke-color.darken(28%)
 #let tint = primary-color.lighten(92%)
 #let accent-tint = secondary-color.lighten(91%)
-#let fig-font-size = 7.5pt

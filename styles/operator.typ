@@ -61,6 +61,9 @@
 #let lcm = math.op("lcm")
 #let ev = math.op("ev")
 #let rad = math.op("rad")
+#let sech = math.op("sech")
+#let Res = math.op("Res")
+#let pv = math.op("p.v.")
 
 // 5. Linear Algebra & Matrix Operators
 #let tr = math.op("tr")
@@ -100,3 +103,10 @@
 
 // 7. Overline / Residue Class Shorthand
 #let ol(body) = overline(body)
+
+// 8. Riemann-Hilbert & Bra-Ket Shorthands
+#let specvar = sym.zeta
+#let density = sym.nu
+#let bra(x) = $lr(chevron.l #x bar.v)$
+#let ket(y) = $lr(bar.v #y chevron.r)$
+#let pairing(x, y) = $lr(chevron.l #x bar.v #y chevron.r)$
